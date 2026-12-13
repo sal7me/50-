@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 HTML თეგი და CSS სტილები — სრული ცნობარი</title>
+    <!-- ქართული ფონტის ჩატვირთვა Google Fonts-იდან -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. CSS ცვლადები (Design Tokens - Light & Dark თემებისთვის)
+           ========================================================================== */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f1f5f9;
+            --bg-code: #0f172a;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-code: #e2e8f0;
+            --accent-primary: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.1);
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-surface: #1e293b;
+            --bg-surface-alt: #0f172a;
+            --bg-code: #020617;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-code: #f1f5f9;
+            --accent-primary: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ==========================================================================
+           2. საბაზისო სტილები და სქროლბარი
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* მორგებული სქროლბარი */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* ==========================================================================
+           3. ზედა პანელი (Header) და ჰერო სექცია
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--accent-primary), #8b5cf6);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .badge-counter {
+            background-color: var(--accent-soft);
+            color: var(--accent-primary);
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            white-space: nowrap;
+        }
+
+        .theme-btn {
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        /* ჰერო სექცია */
+        .hero {
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           4. ძიების და ფილტრაციის პანელი
+           ========================================================================== */
+        .controls-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.85rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background-color: var(--bg-surface);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pill-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .pill-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .pill-btn.active {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ==========================================================================
+           5. HTML თეგების ბარათების ბადე (CSS Grid)
+           ========================================================================== */
+        .tags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 480px) {
+            .tags-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tag-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .tag-badge {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            background-color: var(--accent-soft);
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .tag-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background-color: var(--bg-surface-alt);
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .tag-category-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .tag-description {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        /* ცოცხალი ვიზუალური პრევიუს ბლოკი */
+        .preview-box {
+            background-color: var(--bg-surface-alt);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            position: relative;
+        }
+
+        .preview-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .preview-content {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        /* კოდის ბლოკი და კოპირების ღილაკი */
+        .code-box {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            position: relative;
+            margin-top: auto;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.4rem;
+        }
+
+        .code-lang {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: none;
+            border-radius: 6px;
+            padding: 0.25rem 0.65rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background-color: var(--accent-primary);
+        }
+
+        .copy-btn.copied {
+            background-color: #10b981;
+            color: #ffffff;
+        }
+
+        .code-snippet {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-code);
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+
+        /* ==========================================================================
+           6. ცოცხალი მაგალითების სპეციფიკური CSS სტილები (ბარათების შიგნით)
+           ========================================================================== */
+        .demo-div {
+            background: linear-gradient(135deg, var(--accent-soft), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--accent-primary);
+            padding: 0.65rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .demo-h1 { font-size: 1.35rem; font-weight: 800; color: var(--accent-primary); }
+        .demo-h2 { font-size: 1.15rem; font-weight: 700; }
+        .demo-h3 { font-size: 1rem; font-weight: 700; color: var(--text-secondary); }
+        .demo-link {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: 1px;
+        }
+        .demo-img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        .demo-btn {
+            background: var(--accent-primary);
+            color: #fff;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .demo-input, .demo-select, .demo-textarea {
+            width: 100%;
+            padding: 0.45rem 0.65rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+        }
+        .demo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .demo-table th, .demo-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.6rem;
+            text-align: left;
+        }
+        .demo-table th {
+            background-color: var(--accent-soft);
+            color: var(--accent-primary);
+        }
+        .demo-semantic {
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+        .demo-list {
+            padding-left: 1.25rem;
+            font-size: 0.85rem;
+        }
+        .demo-mark {
+            background-color: #fde047;
+            color: #0f172a;
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .demo-blockquote {
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 0.75rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+        .demo-code {
+            font-family: var(--font-mono);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: #ec4899;
+        }
+        .demo-fieldset {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+        }
+        .demo-legend {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            padding: 0 0.4rem;
+        }
+        .demo-progress, .demo-meter {
+            width: 100%;
+            height: 16px;
+            accent-color: var(--accent-primary);
+        }
+        .demo-details summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+        .demo-details p {
+            margin-top: 0.4rem;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* ცარიელი შედეგის შეტყობინება */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: 3rem;
+        }
+
+        /* ==========================================================================
+           7. შეტყობინების ტოსტი და ქვედა კოლონტიტული (Footer)
+           ========================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: #10b981;
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(120%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .site-footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ზედა სანავიგაციო პანელი -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand">
+                <div class="brand-logo">&lt;/&gt;</div>
+                <span class="brand-title">HTML &amp; CSS ცნობარი</span>
+            </a>
+
+            <div class="header-actions">
+                <span class="badge-counter" id="tagCounter">50 HTML თეგი</span>
+                <button class="theme-btn" id="themeToggle" title="თემის შეცვლა" aria-label="თემის შეცვლა">
+                    <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- მთავარი კონტენტი -->
+    <main class="container">
+        <!-- ჰერო სექცია -->
+        <section class="hero">
+            <h1>50 HTML თეგი და CSS სტილები</h1>
+            <p>შეისწავლეთ ვებ-დეველოპმენტის 50 უმნიშვნელოვანესი HTML ელემენტი, მათი დანიშნულება, CSS გაფორმება და ცოცხალი ინტერაქტიული მაგალითები ერთ სივრცეში.</p>
+        </section>
+
+        <!-- ძიება და კატეგორიების ფილტრი -->
+        <section class="controls-panel" aria-label="ძიება და ფილტრაცია">
+            <div class="search-wrapper">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="მოძებნეთ თეგი (მაგ: div, table, form) ან აღწერა...">
+            </div>
+
+            <div class="category-pills" id="categoryPills">
+                <button class="pill-btn active" data-category="all">ყველა (50)</button>
+                <button class="pill-btn" data-category="სტრუქტურა და სემანტიკა">სტრუქტურა და სემანტიკა</button>
+                <button class="pill-btn" data-category="ტექსტი და სათაურები">ტექსტი და სათაურები</button>
+                <button class="pill-btn" data-category="სიები და ბმულები">სიები და ბმულები</button>
+                <button class="pill-btn" data-category="მედია და გრაფიკა">მედია და გრაფიკა</button>
+                <button class="pill-btn" data-category="ფორმები და შეყვანა">ფორმები და შეყვანა</button>
+                <button class="pill-btn" data-category="ცხრილები">ცხრილები</button>
+                <button class="pill-btn" data-category="ინტერაქტიული ელემენტები">ინტერაქტიული ელემენტები</button>
+            </div>
+        </section>
+
+        <!-- ბარათების კონტეინერი -->
+        <section class="tags-grid" id="tagsGrid" aria-live="polite"></section>
+
+        <!-- ცარიელი შედეგის შეტყობინება -->
+        <div class="empty-state" id="emptyState">
+            <h3>თეგი ვერ მოიძებნა</h3>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">სცადეთ სხვა საძიებო სიტყვა ან აირჩიეთ კატეგორია „ყველა“.</p>
+        </div>
+    </main>
+
+    <!-- კოპირების შეტყობინების ტოსტი -->
+    <div class="toast" id="copyToast">HTML კოდი დაკოპირდა!</div>
+
+    <!-- ქვედა კოლონტიტული -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>შექმნილია HTML5-ისა და თანამედროვე CSS3-ის გამოყენებით • სრული 50 თეგის ინტერაქტიული გზამკვლევი</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           50 HTML თეგის მონაცემთა ბაზა (ქართული აღწერებით, კოდითა და ცოცხალი პრევიუთი)
+           ========================================================================== */
+        const htmlTagsData = [
+            // 1. სტრუქტურა და სემანტიკა (1-10)
+            {
+                id: 1,
+                tag: "<div>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "უნივერსალური ბლოკური კონტეინერი, რომელიც გამოიყენება ელემენტების დასაჯგუფებლად და CSS-ით გასაფორმებლად.",
+                code: `<div class="box">კონტეინერის შიგთავსი</div>`,
+                preview: `<div class="demo-div">ეს არის CSS-ით გასტილული &lt;div&gt; ბლოკი</div>`
+            },
+            {
+                id: 2,
+                tag: "<span>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "ხაზოვანი (inline) კონტეინერი ტექსტის კონკრეტული ნაწილის გამოსაყოფად და სტილის მისანიჭებლად.",
+                code: `<p>ფასი: <span style="color: #2563eb; font-weight: bold;">45 ₾</span></p>`,
+                preview: `<p>პროდუქტის ფასი: <span style="color: var(--accent-primary); font-weight: 700;">45 ₾</span></p>`
+            },
+            {
+                id: 3,
+                tag: "<header>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "განსაზღვრავს გვერდის ან სექციის შესავალ ნაწილს, სადაც ხშირად თავსდება ლოგო, სათაური და ნავიგაცია.",
+                code: `<header>\n  <h2>საიტის ლოგო და მენიუ</h2>\n</header>`,
+                preview: `<header class="demo-semantic"><strong>&lt;header&gt;</strong> — საიტის ზედა პანელი</header>`
+            },
+            {
+                id: 4,
+                tag: "<nav>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "სემანტიკური თეგი, რომელიც აერთიანებს ვებგვერდის მთავარ სანავიგაციო ბმულებს.",
+                code: `<nav>\n  <a href="#home">მთავარი</a> | <a href="#about">ჩვენ შესახებ</a>\n</nav>`,
+                preview: `<nav class="demo-semantic"><a href="#1" class="demo-link" onclick="return false;">მთავარი</a> &nbsp;|&nbsp; <a href="#2" class="demo-link" onclick="return false;">ბლოგი</a> &nbsp;|&nbsp; <a href="#3" class="demo-link" onclick="return false;">კონტაქტი</a></nav>`
+            },
+            {
+                id: 5,
+                tag: "<main>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "წარმოადგენს დოკუმენტის უნიკალურ, მთავარ შინაარსს (გვერდზე მხოლოდ ერთხელ გამოიყენება).",
+                code: `<main>\n  <h1>მთავარი სტატია</h1>\n</main>`,
+                preview: `<main class="demo-semantic"><strong>&lt;main&gt;</strong> — გვერდის ძირითადი კონტენტი</main>`
+            },
+            {
+                id: 6,
+                tag: "<section>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "ყოფს დოკუმენტს თემატურ სექციებად, რომელთაც ჩვეულებრივ საკუთარი სათაური აქვთ.",
+                code: `<section>\n  <h3>ჩვენი სერვისები</h3>\n</section>`,
+                preview: `<section class="demo-semantic"><strong>&lt;section&gt;</strong> — თემატური ბლოკი</section>`
+            },
+            {
+                id: 7,
+                tag: "<article>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "დამოუკიდებელი, დასრულებული შინაარსის ბლოკი (მაგ: ბლოგპოსტი, სიახლე ან კომენტარი).",
+                code: `<article>\n  <h4>ახალი ტექნოლოგიები</h4>\n  <p>სტატიის ტექსტი...</p>\n</article>`,
+                preview: `<article class="demo-semantic"><strong>&lt;article&gt;</strong> — დამოუკიდებელი სტატია</article>`
+            },
+            {
+                id: 8,
+                tag: "<aside>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "გვერდითი პანელი (sidebar) დამატებითი ინფორმაციისთვის, ბანერებისთვის ან დაკავშირებული ბმულებისთვის.",
+                code: `<aside>\n  <p>დამატებითი ინფორმაცია</p>\n</aside>`,
+                preview: `<aside class="demo-semantic"><strong>&lt;aside&gt;</strong> — გვერდითი პანელი (Sidebar)</aside>`
+            },
+            {
+                id: 9,
+                tag: "<footer>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "გვერდის ან სექციის ქვედა ნაწილი, რომელიც შეიცავს საავტორო უფლებებსა და საკონტაქტო დეტალებს.",
+                code: `<footer>\n  <p>© 2026 ყველა უფლება დაცულია</p>\n</footer>`,
+                preview: `<footer class="demo-semantic"><strong>&lt;footer&gt;</strong> — © 2026 ყველა უფლება დაცულია</footer>`
+            },
+            {
+                id: 10,
+                tag: "<hr>",
+                category: "სტრუქტურა და სემანტიკა",
+                description: "ქმნის ჰორიზონტალურ გამყოფ ხაზს თემატური ცვლილების ან სექციების გასამიჯნად.",
+                code: `<p>პირველი აბზაცი</p>\n<hr>\n<p>მეორე აბზაცი</p>`,
+                preview: `<div>ზედა ტექსტი<hr style="margin: 0.45rem 0; border: 0; border-top: 2px solid var(--accent-primary);">ქვედა ტექსტი</div>`
+            },
+
+            // 2. ტექსტი და სათაურები (11-22)
+            {
+                id: 11,
+                tag: "<h1>",
+                category: "ტექსტი და სათაურები",
+                description: "ყველაზე მნიშვნელოვანი, პირველი დონის მთავარი სათაური ვებგვერდზე (მნიშვნელოვანია SEO-სთვის).",
+                code: `<h1>მთავარი სათაური</h1>`,
+                preview: `<h1 class="demo-h1">პირველი დონის სათაური (H1)</h1>`
+            },
+            {
+                id: 12,
+                tag: "<h2>",
+                category: "ტექსტი და სათაურები",
+                description: "მეორე დონის ქვესათაური, რომელიც გამოიყენება მსხვილი სექციების დასასათაურებლად.",
+                code: `<h2>სექციის სათაური</h2>`,
+                preview: `<h2 class="demo-h2">მეორე დონის სათაური (H2)</h2>`
+            },
+            {
+                id: 13,
+                tag: "<h3>",
+                category: "ტექსტი და სათაურები",
+                description: "მესამე დონის სათაური, რომელიც H2 სექციის შიგნით ქვეთემებს ყოფს.",
+                code: `<h3>ქვესექციის სათაური</h3>`,
+                preview: `<h3 class="demo-h3">მესამე დონის სათაური (H3)</h3>`
+            },
+            {
+                id: 14,
+                tag: "<p>",
+                category: "ტექსტი და სათაურები",
+                description: "განსაზღვრავს ტექსტის აბზაცს (პარაგრაფს) ავტომატური ზედა და ქვედა დაშორებებით.",
+                code: `<p>ეს არის სტანდარტული ტექსტური აბზაცი.</p>`,
+                preview: `<p>ეს არის HTML პარაგრაფის (<code class="demo-code">&lt;p&gt;</code>) მაგალითი.</p>`
+            },
+            {
+                id: 15,
+                tag: "<strong>",
+                category: "ტექსტი და სათაურები",
+                description: "ანიჭებს ტექსტს სემანტიკურ მნიშვნელობას და ვიზუალურად ამუქებს მას (Bold).",
+                code: `<strong>მნიშვნელოვანი ტექსტი</strong>`,
+                preview: `ჩვეულებრივი და <strong>გამუქებული მნიშვნელოვანი</strong> ტექსტი.`
+            },
+            {
+                id: 16,
+                tag: "<em>",
+                category: "ტექსტი და სათაურები",
+                description: "გამოყოფს ტექსტს ემოციური/ინტონაციური აქცენტით და ხრის მას დახრილად (Italic).",
+                code: `<em>აქცენტირებული სიტყვა</em>`,
+                preview: `ტექსტში <em>აქცენტირებული და დახრილი</em> სიტყვა.`
+            },
+            {
+                id: 17,
+                tag: "<mark>",
+                category: "ტექსტი და სათაურები",
+                description: "მონიშნავს ტექსტს ფერადი ფონით, როგორც მარკერით გახაზულ მნიშვნელოვან ფრაზას.",
+                code: `<p>მოძებნილი <mark>მთავარი სიტყვა</mark> ტექსტში.</p>`,
+                preview: `<p>ტექსტში <mark class="demo-mark">მარკერით მონიშნული</mark> ფრაგმენტი.</p>`
+            },
+            {
+                id: 18,
+                tag: "<br>",
+                category: "ტექსტი და სათაურები",
+                description: "გადაჰყავს ტექსტი ახალ ხაზზე (Line Break) დამხურავი თეგის გარეშე.",
+                code: `პირველი ხაზი<br>მეორე ხაზი`,
+                preview: `პირველი ხაზი<br>მეორე ხაზი <code class="demo-code">&lt;br&gt;</code> თეგის შემდეგ`
+            },
+            {
+                id: 19,
+                tag: "<blockquote>",
+                category: "ტექსტი და სათაურები",
+                description: "გამოიყენება სხვა წყაროდან მოყვანილი ვრცელი ციტატის გამოსაყოფად.",
+                code: `<blockquote>„ცოდნა ძალაა.“</blockquote>`,
+                preview: `<blockquote class="demo-blockquote">„დიზაინი არ არის მხოლოდ ის, თუ როგორ გამოიყურება ნივთი — ეს არის ის, თუ როგორ მუშაობს ის.“</blockquote>`
+            },
+            {
+                id: 20,
+                tag: "<code>",
+                category: "ტექსტი და სათაურები",
+                description: "აჩვენებს პროგრამული კოდის ფრაგმენტს მონოშირინული (Monospace) შრიფტით.",
+                code: `<code>const x = 10;</code>`,
+                preview: `ცვლადის გამოცხადება: <code class="demo-code">let score = 100;</code>`
+            },
+            {
+                id: 21,
+                tag: "<pre>",
+                category: "ტექსტი და სათაურები",
+                description: "ინარჩუნებს ტექსტში არსებულ ყველა გამოტოვებასა (Space) და ახალ ხაზს ზუსტად ისე, როგორც კოდშია.",
+                code: `<pre>ხაზი 1\n    შეწეული ხაზი 2</pre>`,
+                preview: `<pre style="font-family: var(--font-mono); font-size: 0.8rem;">ფუნქცია() {\n    return true;\n}</pre>`
+            },
+            {
+                id: 22,
+                tag: "<time>",
+                category: "ტექსტი და სათაურები",
+                description: "წარმოადგენს თარიღს ან დროს ადამიანისთვის გასაგებ და მანქანურად წაკითხვად ფორმატში.",
+                code: `<time datetime="2026-12-13">13 დეკემბერი, 2026</time>`,
+                preview: `გამოქვეყნდა: <time datetime="2026-12-13" style="font-weight: 600; color: var(--accent-primary);">13 დეკემბერი, 2026</time>`
+            },
+
+            // 3. სიები და ბმულები (23-28)
+            {
+                id: 23,
+                tag: "<a>",
+                category: "სიები და ბმულები",
+                description: "ქმნის ჰიპერბმულს სხვა გვერდზე, ფაილზე ან გვერდის კონკრეტულ სექციაზე გადასასვლელად.",
+                code: `<a href="https://example.com" target="_blank">გადასვლა</a>`,
+                preview: `<a href="#top" class="demo-link">დააჭირეთ გვერდის თავში ასასვლელად ↑</a>`
+            },
+            {
+                id: 24,
+                tag: "<ul>",
+                category: "სიები და ბმულები",
+                description: "ქმნის დაუნომრავ (მარკირებულ) სიას ელემენტების ჩამოსათვლელად.",
+                code: `<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>`,
+                preview: `<ul class="demo-list"><li>HTML5 სტრუქტურა</li><li>CSS3 სტილები</li></ul>`
+            },
+            {
+                id: 25,
+                tag: "<ol>",
+                category: "სიები და ბმულები",
+                description: "ქმნის დანომრილ სიას, სადაც თანმიმდევრობას მნიშვნელობა აქვს.",
+                code: `<ol>\n  <li>პირველი ნაბიჯი</li>\n  <li>მეორე ნაბიჯი</li>\n</ol>`,
+                preview: `<ol class="demo-list"><li>დაწერეთ HTML</li><li>დაამატეთ CSS</li></ol>`
+            },
+            {
+                id: 26,
+                tag: "<li>",
+                category: "სიები და ბმულები",
+                description: "წარმოადგენს სიის თითოეულ კონკრეტულ ელემენტს <ul> ან <ol> თეგის შიგნით.",
+                code: `<li>სიის ერთი პუნქტი</li>`,
+                preview: `<ul class="demo-list"><li>ეს არის <code class="demo-code">&lt;li&gt;</code> ელემენტი</li></ul>`
+            },
+            {
+                id: 27,
+                tag: "<dl>",
+                category: "სიები და ბმულები",
+                description: "აღწერითი სია (Description List), რომელიც გამოიყენება ტერმინებისა და განმარტებების წყვილებისთვის.",
+                code: `<dl>\n  <dt>HTML</dt>\n  <dd>მარკირების ენა</dd>\n</dl>`,
+                preview: `<dl style="font-size: 0.85rem;"><dt style="font-weight: 700;">CSS</dt><dd style="margin-left: 1rem; color: var(--text-secondary);">კასკადური სტილების ცხრილი</dd></dl>`
+            },
+            {
+                id: 28,
+                tag: "<dt> / <dd>",
+                category: "სიები და ბმულები",
+                description: "<dt> განსაზღვრავს ტერმინს აღწერით სიაში, ხოლო <dd> — ამ ტერმინის განმარტებას.",
+                code: `<dt>API</dt>\n<dd>პროგრამული ინტერფეისი</dd>`,
+                preview: `<dl style="font-size: 0.85rem;"><dt style="font-weight: 700; color: var(--accent-primary);">DOM</dt><dd style="margin-left: 1rem;">დოკუმენტის ობიექტური მოდელი</dd></dl>`
+            },
+
+            // 4. მედია და გრაფიკა (29-34)
+            {
+                id: 29,
+                tag: "<img>",
+                category: "მედია და გრაფიკა",
+                description: "სვამს სურათს ვებგვერდზე. აუცილებელია src (მისამართი) და alt (აღწერა) ატრიბუტები.",
+                code: `<img src="photo.jpg" alt="პეიზაჟი">`,
+                preview: `<img class="demo-img" src="https://placehold.co/600x200/2563eb/ffffff?text=HTML+%26+CSS+Image" alt="სადემონსტრაციო სურათი">`
+            },
+            {
+                id: 30,
+                tag: "<svg>",
+                category: "მედია და გრაფიკა",
+                description: "კონტეინერი მასშტაბირებადი ვექტორული გრაფიკისთვის, რომელიც არ კარგავს ხარისხს გადიდებისას.",
+                code: `<svg width="50" height="50">\n  <circle cx="25" cy="25" r="20" fill="#2563eb" />\n</svg>`,
+                preview: `<div style="display: flex; align-items: center; gap: 0.75rem;"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="#2563eb"/><path d="M14 21l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>ვექტორული SVG გრაფიკა</span></div>`
+            },
+            {
+                id: 31,
+                tag: "<canvas>",
+                category: "მედია და გრაფიკა",
+                description: "სახატავი ველი JavaScript-ის საშუალებით 2D/3D გრაფიკის, გრაფიკებისა და თამაშების შესაქმნელად.",
+                code: `<canvas id="myCanvas" width="200" height="60"></canvas>`,
+                preview: `<canvas id="demoCanvas" style="width: 100%; height: 55px; border-radius: 6px; display: block;"></canvas>`
+            },
+            {
+                id: 32,
+                tag: "<video>",
+                category: "მედია და გრაფიკა",
+                description: "რთავს ვიდეო ფაილებს პირდაპირ ბრაუზერში მართვის პანელით (controls).",
+                code: `<video controls width="100%">\n  <source src="movie.mp4" type="video/mp4">\n</video>`,
+                preview: `<div style="background: #0f172a; color: #fff; padding: 0.75rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem;"><span>▶ ვიდეო პლეერი (&lt;video controls&gt;)</span><span>01:24 / 03:45</span></div>`
+            },
+            {
+                id: 33,
+                tag: "<audio>",
+                category: "მედია და გრაფიკა",
+                description: "გამოიყენება აუდიო ფაილებისა და მუსიკის ჩასაშენებლად ვებგვერდზე.",
+                code: `<audio controls>\n  <source src="sound.mp3" type="audio/mpeg">\n</audio>`,
+                preview: `<div style="background: var(--bg-surface); border: 1px solid var(--border-color); padding: 0.55rem 0.75rem; border-radius: 999px; display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem;"><span>🔊</span><div style="flex: 1; height: 4px; background: var(--border-color); border-radius: 2px;"><div style="width: 45%; height: 100%; background: var(--accent-primary);"></div></div><span>00:42</span></div>`
+            },
+            {
+                id: 34,
+                tag: "<iframe>",
+                category: "მედია და გრაფიკა",
+                description: "სვამს სხვა HTML დოკუმენტს, რუკას ან ვიდეოს მიმდინარე გვერდის შიგნით.",
+                code: `<iframe src="https://example.com" title="ჩაშენებული გვერდი"></iframe>`,
+                preview: `<div style="border: 1px solid var(--border-color); background: var(--bg-surface); border-radius: 6px; padding: 0.6rem; text-align: center; font-size: 0.82rem;">🌐 ჩაშენებული ფრეიმი (&lt;iframe&gt;)</div>`
+            },
+
+            // 5. ფორმები და შეყვანა (35-42)
+            {
+                id: 35,
+                tag: "<form>",
+                category: "ფორმები და შეყვანა",
+                description: "კონტეინერი მომხმარებლის მონაცემების შესაგროვებლად და სერვერზე გასაგზავნად.",
+                code: `<form action="/submit" method="POST">\n  ...\n</form>`,
+                preview: `<form onsubmit="event.preventDefault();" style="display: flex; gap: 0.5rem;"><input class="demo-input" placeholder="ელ-ფოსტა"><button class="demo-btn" type="submit">გაგზავნა</button></form>`
+            },
+            {
+                id: 36,
+                tag: "<input>",
+                category: "ფორმები და შეყვანა",
+                description: "მრავალფუნქციური შესაყვანი ველი (ტექსტი, პაროლი, თარიღი, მოსანიშნი უჯრა და სხვ.).",
+                code: `<input type="text" placeholder="შეიყვანეთ სახელი">`,
+                preview: `<input type="text" class="demo-input" placeholder="ჩაწერეთ ტექსტი აქ...">`
+            },
+            {
+                id: 37,
+                tag: "<button>",
+                category: "ფორმები და შეყვანა",
+                description: "ინტერაქტიული დასაჭერი ღილაკი ფორმის გასაგზავნად ან JavaScript მოქმედების გასაშვებად.",
+                code: `<button type="button">დამაჭირე</button>`,
+                preview: `<button type="button" class="demo-btn" onclick="this.textContent='დაჭერილია! ✓'">დამაჭირე</button>`
+            },
+            {
+                id: 38,
+                tag: "<label>",
+                category: "ფორმები და შეყვანა",
+                description: "აღწერითი წარწერა ფორმის ელემენტისთვის, რომელიც აუმჯობესებს ხელმისაწვდომობას (Accessibility).",
+                code: `<label for="user">მომხმარებელი:</label>\n<input id="user" type="text">`,
+                preview: `<div><label for="demoUser" style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.25rem;">მომხმარებლის სახელი:</label><input id="demoUser" class="demo-input" placeholder="გიორგი"></div>`
+            },
+            {
+                id: 39,
+                tag: "<select>",
+                category: "ფორმები და შეყვანა",
+                description: "ქმნის ჩამოსაშლელ სიას (Dropdown), საიდანაც მომხმარებელი ირჩევს ერთ ან რამდენიმე ვარიანტს.",
+                code: `<select>\n  <option>თბილისი</option>\n  <option>ბათუმი</option>\n</select>`,
+                preview: `<select class="demo-select"><option>აირჩიეთ ქალაქი: თბილისი</option><option>ბათუმი</option><option>ქუთაისი</option></select>`
+            },
+            {
+                id: 40,
+                tag: "<option>",
+                category: "ფორმები და შეყვანა",
+                description: "განსაზღვრავს თითოეულ ასარჩევ პუნქტს <select> ჩამოსაშლელი მენიუს შიგნით.",
+                code: `<option value="ge">საქართველო</option>`,
+                preview: `<select class="demo-select"><option value="1">ვარიანტი 1 (&lt;option&gt;)</option><option value="2">ვარიანტი 2</option></select>`
+            },
+            {
+                id: 41,
+                tag: "<textarea>",
+                category: "ფორმები და შეყვანა",
+                description: "მრავალხაზიანი ტექსტის შესაყვანი ველი კომენტარებისა და ვრცელი შეტყობინებებისთვის.",
+                code: `<textarea rows="3" placeholder="კომენტარი..."></textarea>`,
+                preview: `<textarea class="demo-textarea" rows="2" placeholder="დაწერეთ თქვენი შეტყობინება..."></textarea>`
+            },
+            {
+                id: 42,
+                tag: "<fieldset> / <legend>",
+                category: "ფორმები და შეყვანა",
+                description: "<fieldset> აჯგუფებს ფორმის მონათესავე ველებს ჩარჩოში, ხოლო <legend> ანიჭებს მათ სათაურს.",
+                code: `<fieldset>\n  <legend>პირადი მონაცემები</legend>\n  <input placeholder="სახელი">\n</fieldset>`,
+                preview: `<fieldset class="demo-fieldset"><legend class="demo-legend">პირადი ინფორმაცია</legend><input class="demo-input" placeholder="სახელი და გვარი"></fieldset>`
+            },
+
+            // 6. ცხრილები (43-47)
+            {
+                id: 43,
+                tag: "<table>",
+                category: "ცხრილები",
+                description: "მთავარი კონტეინერი მონაცემების სტრიქონებად და სვეტებად ორგანიზებისთვის.",
+                code: `<table>\n  <tr><th>ენა</th><th>წელი</th></tr>\n  <tr><td>HTML</td><td>1993</td></tr>\n</table>`,
+                preview: `<table class="demo-table"><thead><tr><th>ტექნოლოგია</th><th>ტიპი</th></tr></thead><tbody><tr><td>HTML5</td><td>მარკირება</td></tr><tr><td>CSS3</td><td>სტილები</td></tr></tbody></table>`
+            },
+            {
+                id: 44,
+                tag: "<thead> / <tbody>",
+                category: "ცხრილები",
+                description: "<thead> აჯგუფებს ცხრილის სათაურის სტრიქონებს, ხოლო <tbody> — მთავარ მონაცემებს.",
+                code: `<thead><tr><th>სახელი</th></tr></thead>\n<tbody><tr><td>ნინო</td></tr></tbody>`,
+                preview: `<table class="demo-table"><thead><tr><th>სათაური (&lt;thead&gt;)</th></tr></thead><tbody><tr><td>მონაცემი (&lt;tbody&gt;)</td></tr></tbody></table>`
+            },
+            {
+                id: 45,
+                tag: "<tr>",
+                category: "ცხრილები",
+                description: "განსაზღვრავს ცხრილის ერთ ჰორიზონტალურ სტრიქონს (Table Row).",
+                code: `<tr>\n  <td>უჯრა 1</td>\n  <td>უჯრა 2</td>\n</tr>`,
+                preview: `<table class="demo-table"><tr><td>სტრიქონის უჯრა 1</td><td>სტრიქონის უჯრა 2</td></tr></table>`
+            },
+            {
+                id: 46,
+                tag: "<th>",
+                category: "ცხრილები",
+                description: "ცხრილის სათაურის უჯრა (Table Header), რომელიც ავტომატურად მუქდება და ცენტრდება.",
+                code: `<th>სვეტის სათაური</th>`,
+                preview: `<table class="demo-table"><tr><th>სახელი</th><th>ქულა</th></tr></table>`
+            },
+            {
+                id: 47,
+                tag: "<td>",
+                category: "ცხრილები",
+                description: "ცხრილის სტანდარტული მონაცემთა უჯრა (Table Data) სტრიქონის შიგნით.",
+                code: `<td>მონაცემი</td>`,
+                preview: `<table class="demo-table"><tr><td>მონაცემი A</td><td>მონაცემი B</td></tr></table>`
+            },
+
+            // 7. ინტერაქტიული ელემენტები (48-50)
+            {
+                id: 48,
+                tag: "<details> / <summary>",
+                category: "ინტერაქტიული ელემენტები",
+                description: "ქმნის გასაშლელ აკორდეონს JavaScript-ის გარეშე: <summary> ჩანს მუდმივად, ხოლო დანარჩენი იშლება დაჭერისას.",
+                code: `<details>\n  <summary>მეტის ნახვა</summary>\n  <p>დამალული ტექსტი</p>\n</details>`,
+                preview: `<details class="demo-details"><summary>დააჭირეთ დეტალების სანახავად</summary><p>ეს კონტენტი მუშაობს სუფთა HTML-ით, JS-ის გარეშე!</p></details>`
+            },
+            {
+                id: 49,
+                tag: "<progress>",
+                category: "ინტერაქტიული ელემენტები",
+                description: "აჩვენებს დავალების შესრულების ან ჩატვირთვის პროგრესის ზოლს (Progress Bar).",
+                code: `<progress value="75" max="100">75%</progress>`,
+                preview: `<div><div style="font-size: 0.78rem; margin-bottom: 0.25rem;">შესრულებულია: 75%</div><progress class="demo-progress" value="75" max="100"></progress></div>`
+            },
+            {
+                id: 50,
+                tag: "<meter>",
+                category: "ინტერაქტიული ელემენტები",
+                description: "გამოსახავს სკალარულ გაზომვას ცნობილ დიაპაზონში (მაგ: მეხსიერების შევსება ან რეიტინგი).",
+                code: `<meter value="0.8" min="0" max="1">80%</meter>`,
+                preview: `<div><div style="font-size: 0.78rem; margin-bottom: 0.25rem;">დისკის დატვირთვა: 80%</div><meter class="demo-meter" value="0.8" min="0" max="1"></meter></div>`
+            }
+        ];
+
+        /* ==========================================================================
+           DOM ელემენტების ინიციალიზაცია და რენდერინგი
+           ========================================================================== */
+        const tagsGrid = document.getElementById('tagsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const categoryPills = document.getElementById('categoryPills');
+        const tagCounter = document.getElementById('tagCounter');
+        const emptyState = document.getElementById('emptyState');
+        const copyToast = document.getElementById('copyToast');
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // HTML სიმბოლოების უსაფრთხო ეკრანირება კოდის ბლოკისთვის
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Canvas დემონსტრაციის დახატვა
+        function initDemoCanvas() {
+            const canvas = document.getElementById('demoCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth || 280;
+            canvas.height = 55;
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+            grad.addColorStop(0, '#2563eb');
+            grad.addColorStop(1, '#8b5cf6');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '600 13px "Noto Sans Georgian", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('HTML5 <canvas> 2D გრაფიკა', canvas.width / 2, 32);
+        }
+
+        // ბარათების რენდერინგი
+        function renderTags() {
+            const filtered = htmlTagsData.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch =
+                    item.tag.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            // მრიცხველის განახლება
+            tagCounter.textContent = filtered.length === 50
+                ? '50 HTML თეგი'
+                : `${filtered.length} / 50 თეგი`;
+
+            if (filtered.length === 0) {
+                tagsGrid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            tagsGrid.innerHTML = filtered.map(item => `
+                <article class="tag-card">
+                    <div class="card-header">
+                        <span class="tag-badge">${escapeHTML(item.tag)}</span>
+                        <span class="tag-number">#${item.id}</span>
+                    </div>
+                    <div class="tag-category-label">${item.category}</div>
+                    <p class="tag-description">${item.description}</p>
+                    
+                    <div class="preview-box">
+                        <span class="preview-label">ცოცხალი მაგალითი (HTML + CSS)</span>
+                        <div class="preview-content">${item.preview}</div>
+                    </div>
+
+                    <div class="code-box">
+                        <div class="code-header">
+                            <span class="code-lang">HTML კოდი</span>
+                            <button class="copy-btn" data-code="${escapeHTML(item.code)}" onclick="copySnippet(this)">
+                                კოპირება
+                            </button>
+                        </div>
+                        <pre class="code-snippet"><code>${escapeHTML(item.code)}</code></pre>
+                    </div>
+                </article>
+            `).join('');
+
+            // Canvas-ის ინიციალიზაცია რენდერის შემდეგ
+            setTimeout(initDemoCanvas, 0);
+        }
+
+        // კოდის კოპირების ფუნქცია (document.execCommand გამოყენებით)
+        window.copySnippet = function(btn) {
+            const rawCode = btn.getAttribute('data-code')
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .replace(/&quot;/g, '"')
+                .replace(/&#039;/g, "'")
+                .replace(/&amp;/g, "&");
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = rawCode;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                btn.textContent = 'დაკოპირდა ✓';
+                btn.classList.add('copied');
+                copyToast.classList.add('show');
+
+                setTimeout(() => {
+                    btn.textContent = 'კოპირება';
+                    btn.classList.remove('copied');
+                    copyToast.classList.remove('show');
+                }, 1800);
+            } catch (err) {
+                console.error('კოპირება ვერ მოხერხდა:', err);
+            }
+            document.body.removeChild(tempTextarea);
+        };
+
+        // ძიების მოვლენა
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderTags();
+        });
+
+        // კატეგორიის ფილტრაცია
+        categoryPills.addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill-btn');
+            if (!btn) return;
+
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.getAttribute('data-category');
+            renderTags();
+        });
+
+        // ღია / მუქი თემის გადართვა
+        themeToggle.addEventListener('click', () => {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', nextTheme);
+
+            sunIcon.style.display = nextTheme === 'dark' ? 'block' : 'none';
+            moonIcon.style.display = nextTheme === 'dark' ? 'none' : 'block';
+        });
+
+        // საწყისი რენდერი
+        window.addEventListener('DOMContentLoaded', renderTags);
+        window.addEventListener('resize', initDemoCanvas);
+    </script>
+</body>
+</html>
